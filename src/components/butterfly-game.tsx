@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 
-const getLink = () => ["https://luxe", ".bio/curly", "cake"].join("");
+const getLink = () => ["https://onlyfans", ".com/mona", "flower35/c3"].join("");
 const getFanslyLink = () => ["https://fan", "sly.com/curly", "cake"].join("");
 
 const BLOCKED_UA = [
