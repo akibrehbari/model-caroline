@@ -74,7 +74,7 @@ export default function ModelPage() {
 
   return (
     <main
-      className={`flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-br ${gradient} text-white min-h-screen`}
+      className={`flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-br ${gradient} text-white min-h-screen overflow-x-clip`}
     >
       <h1 className="font-heading text-5xl sm:text-6xl font-bold tracking-tight text-center mb-3">
         {model.name}

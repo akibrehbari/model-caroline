@@ -8,7 +8,7 @@ const BLOCKED_AGENTS = [
   "scrapy","curl","wget","python-requests","axios","go-http-client",
 ];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const ua = request.headers.get("user-agent")?.toLowerCase() ?? "";
   if (BLOCKED_AGENTS.some((bot) => ua.includes(bot))) {
     return new NextResponse(

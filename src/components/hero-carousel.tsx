@@ -37,7 +37,10 @@ export function HeroCarousel({ photos, name }: HeroCarouselProps) {
                 fill
                 sizes="(max-width: 640px) 300px, 360px"
                 className="object-cover"
-                priority={i === 0}
+                preload={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+                fetchPriority={i === 0 ? "high" : "low"}
+                draggable={false}
               />
             </div>
           </SwiperSlide>
