@@ -17,7 +17,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://curlycake.com'),
   title: "Mona Flower",
-  description: "tap the 🍑 for more 🌶️",
+  description: "tap the 🌸 for more 🌶️",
 };
 
 export default function RootLayout({
