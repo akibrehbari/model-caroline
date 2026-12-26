@@ -16,7 +16,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://curlycake.com'),
-  title: "Caroline",
+  title: "Mona Flower",
   description: "tap the 🍑 for more 🌶️",
 };
 
