@@ -147,7 +147,7 @@ const pick = (colours: string[], i: number) => colours[i % colours.length];
 export function Scene() {
   return (
     <div className="scene" aria-hidden="true">
-      <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice">
+      <svg className="sky" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMin slice">
         <At time="night">
           {Array.from({ length: 70 }, (_, i) => (
             <circle
@@ -156,29 +156,35 @@ export function Scene() {
               style={{ animationDelay: `${-(i % 7) * 0.6}s` }}
             />
           ))}
-          <circle cx="752" cy="62" r="62" fill="var(--accent)" opacity=".1" />
-          <path d="M764 34A31 31 0 1 0 782 78A26 26 0 1 1 764 34z" fill="#f4eeff" />
-        </At>
-        <At time="morning">
-          <circle cx="575" cy="512" r="84" fill="#ffe0a8" opacity=".28" />
-          <circle cx="575" cy="512" r="44" fill="#ffe3a6" />
+          <g transform="translate(236 -16) scale(.7)">
+            <circle cx="752" cy="62" r="62" fill="var(--accent)" opacity=".1" />
+            <path d="M764 34A31 31 0 1 0 782 78A26 26 0 1 1 764 34z" fill="#f4eeff" />
+          </g>
         </At>
         <At time="afternoon">
-          <circle cx="752" cy="58" r="72" fill="#ffe28a" opacity=".25" />
-          <circle cx="752" cy="58" r="33" fill="#ffd257" />
+          <circle cx="762" cy="26" r="46" fill="#ffe28a" opacity=".25" />
+          <circle cx="762" cy="26" r="21" fill="#ffd257" />
           <g className="clouds" opacity=".4">
-            <Put x={530} y={62} s={0.6}><Cloud /></Put>
+            <Put x={515} y={26} s={0.36}><Cloud /></Put>
             <Put x={250} y={150} s={1}><Cloud /></Put>
             <Put x={1050} y={190} s={1.1}><Cloud /></Put>
           </g>
-          <Put x={560} y={478} s={0.55}><Bird /></Put>
-          <Put x={592} y={464} s={0.4}><Bird /></Put>
+        </At>
+      </svg>
+      <svg className="land" viewBox="0 380 1280 340" preserveAspectRatio="xMidYMax slice">
+        <At time="morning">
+          <circle cx="575" cy="512" r="84" fill="#ffe0a8" opacity=".28" />
+          <circle cx="575" cy="512" r="44" fill="#ffe3a6" />
         </At>
         <At time="evening">
           <circle cx="575" cy="518" r="96" fill="#ffc46b" opacity=".25" />
           <circle cx="575" cy="518" r="52" fill="#ffc15e" />
           <Put x={752} y={500} s={0.55}><Bird /></Put>
           <Put x={778} y={516} s={0.4}><Bird /></Put>
+        </At>
+        <At time="afternoon">
+          <Put x={560} y={478} s={0.55}><Bird /></Put>
+          <Put x={592} y={464} s={0.4}><Bird /></Put>
         </At>
 
         <path d="M0 570L150 450L270 530L420 430L560 524L690 456L830 545L1010 420L1130 510L1280 440V720H0z" fill="var(--hill)" />
