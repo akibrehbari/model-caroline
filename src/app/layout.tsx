@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Syne, Inter } from "next/font/google";
-import { setDaytime } from "@/lib/daytime";
 import "./globals.css";
 
 const syne = Syne({
@@ -27,10 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable} antialiased`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: setDaytime }} />
-      </head>
+    <html lang="en" className={`${syne.variable} ${inter.variable} antialiased`}>
+      <head />
       <body>
         {children}
       </body>
